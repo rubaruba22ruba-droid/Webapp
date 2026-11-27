@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#090b13">
   <meta name="color-scheme" content="dark">
-  <title>Gift Scope</title>
+  <title>Gift Scope — NFT Trait Scanner</title>
+  <meta name="application-name" content="Gift Scope">
   <style>
 :root{color-scheme:dark;--bg:#071318;--panel:#0d2026;--panel2:#10282f;--panel3:#142f36;--line:rgba(190,224,220,.13);--text:#eaf4f1;--muted:#8da7a4;--soft:#b6cac5;--accent:#73d8c8;--accent-ink:#06201d;--danger:#ff8b8b;--ok:#9fe0b0;--shadow:0 18px 48px rgba(0,0,0,.24);--radius:22px;--nav-h:76px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif;color:var(--text);background:var(--bg);font-synthesis:none;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{min-height:100%;background:var(--bg)}body{margin:0;min-height:100vh;min-height:100dvh;background:var(--bg);overflow-x:hidden;font-weight:400;letter-spacing:-.018em}button,input,textarea{font:inherit}button{color:inherit}.hidden{display:none!important}
@@ -28,14 +29,71 @@ body[data-accent="mint"]{--accent:#73d8c8;--accent-ink:#06201d}body[data-accent=
 .bottom-nav{position:fixed;left:50%;bottom:0;transform:translateX(-50%);z-index:12;width:min(760px,100%);height:calc(var(--nav-h) + env(safe-area-inset-bottom));padding:8px 8px calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;background:color-mix(in srgb,var(--bg) 91%,transparent);border-top:1px solid var(--line);backdrop-filter:blur(20px)}.nav-item{border:0;background:transparent;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:var(--muted);font-size:9px;cursor:pointer}.nav-item.active{color:var(--accent);background:color-mix(in srgb,var(--accent) 9%,transparent)}.nav-icon{font-size:18px;line-height:1;font-weight:500}.toast{position:fixed;z-index:30;left:50%;bottom:calc(var(--nav-h) + 15px + env(safe-area-inset-bottom));transform:translate(-50%,12px);max-width:calc(100vw - 32px);padding:12px 15px;border-radius:12px;background:var(--text);color:var(--bg);font-size:11px;font-weight:650;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;box-shadow:var(--shadow)}.toast.show{opacity:1;transform:translate(-50%,0)}.auth-gate{position:relative;z-index:2;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:35px 28px}.gate-mark{width:112px;height:112px;border-radius:30px;border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);background:var(--panel);display:grid;place-items:center;position:relative;margin-bottom:30px}.gate-mark:before,.gate-mark:after{content:"";position:absolute;border:1px solid var(--accent);border-radius:50%;width:63px;height:63px}.gate-mark:after{width:35px;height:35px}.gate-mark span:last-child{width:7px;height:7px;border-radius:50%;background:var(--accent)}.auth-gate .eyebrow{margin-bottom:24px}.auth-gate h1{font-size:clamp(35px,8vw,50px);line-height:1.05;max-width:520px}.auth-gate p{font-size:14px;line-height:1.6;color:var(--muted);max-width:360px;margin:26px auto 0}
 @media(max-width:390px){.app{padding-left:14px;padding-right:14px}.listing-top{grid-template-columns:88px minmax(0,1fr);gap:11px}.gift-image-wrap{width:88px;height:88px}.gift-title{font-size:14px}.price-main{font-size:23px}.stats-strip{gap:11px;padding:14px}.stat-box strong{font-size:24px}.theme-grid{gap:5px}.theme-option{font-size:8px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Gift Scope v7: fluid water atmosphere, softer surfaces, fewer wireframe borders. */
+body::before,body::after{content:"";position:fixed;inset:-18%;pointer-events:none;z-index:0}
+body::before{background:radial-gradient(ellipse at 18% 25%,rgba(28,154,166,.20),transparent 38%),radial-gradient(ellipse at 78% 70%,rgba(32,100,172,.20),transparent 42%),radial-gradient(ellipse at 55% 8%,rgba(92,185,176,.10),transparent 36%);filter:blur(34px);animation:waterCurrent 22s ease-in-out infinite alternate;opacity:.9}
+body::after{inset:-22%;background:radial-gradient(ellipse at 68% 28%,rgba(70,170,190,.13),transparent 42%),radial-gradient(ellipse at 25% 78%,rgba(60,125,190,.12),transparent 45%),linear-gradient(118deg,transparent 24%,rgba(138,222,215,.045) 43%,transparent 61%);mix-blend-mode:screen;filter:blur(30px);opacity:.72;transform:rotate(-8deg) scale(1.05);animation:waterRipples 25s ease-in-out infinite alternate}
+@keyframes waterCurrent{0%{transform:translate3d(-2.2%,1%,0) scale(1)}50%{transform:translate3d(1.5%,-1.2%,0) scale(1.06)}100%{transform:translate3d(2.4%,1.4%,0) scale(1.02)}}
+@keyframes waterRipples{from{transform:rotate(-8deg) translate3d(-1.5%,.5%,0) scale(1.02)}to{transform:rotate(5deg) translate3d(1.5%,-1%,0) scale(1.10)}}
+.water-film{opacity:.13;mix-blend-mode:screen;filter:blur(.5px);animation:waterDrift 20s ease-in-out infinite alternate}
+body[data-skin="graphite"] .water-film,body[data-skin="moss"] .water-film{opacity:.05}
+.mini-radar,.radar-large{display:none!important}
+.stat-divider{display:none!important}
+.brand-mark:before{width:15px;height:15px;border:0;border-radius:70% 0 70% 70%;transform:rotate(45deg);background:var(--accent);box-shadow:0 0 18px color-mix(in srgb,var(--accent) 45%,transparent)}
+.brand-mark:after{display:none}
+.listing-traits .trait{border:0;background:rgba(255,255,255,.055);border-radius:13px}
+.seller-row{border-top:0;padding-top:5px}
+.card-button{border:0;background:rgba(255,255,255,.07);border-radius:13px}
+.card-button.primary{background:var(--accent)}
+.mark-button{border:0;border-radius:13px;background:color-mix(in srgb,var(--accent) 11%,var(--panel))}
+.profile-info{border-bottom:0}
+.app,.auth-gate{position:relative;z-index:1}
+.topbar{border-bottom:0;background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 88%,transparent),color-mix(in srgb,var(--bg) 64%,transparent));}
+.stats-strip,.listing-card,.settings-card,.profile-card,.appearance-card,.history-note,.empty-state,.limit-panel{border:0;box-shadow:0 16px 42px rgba(0,0,0,.18)}
+.stats-strip{background:linear-gradient(135deg,color-mix(in srgb,var(--panel) 95%,var(--accent) 5%),color-mix(in srgb,var(--panel2) 85%,transparent));}
+.listing-card{background:linear-gradient(145deg,rgba(18,31,43,.96),rgba(8,19,29,.94));border-radius:24px;padding:14px}
+.gift-image-wrap,.refresh-button,.brand-mark,.profile-avatar,.plan-pill,.radar-ring,.mini-radar{border:0}
+.gift-image-wrap{border-radius:18px;overflow:hidden;background:rgba(255,255,255,.035)}
+.bottom-nav{border-top:0;background:color-mix(in srgb,var(--bg) 83%,transparent);box-shadow:0 -12px 36px rgba(0,0,0,.18)}
+.search-note,.history-note{border:0;border-left:0;border-radius:16px;background:rgba(255,255,255,.045)}
+.field-input,.search-form input,.trait-field select{border:0;background:rgba(255,255,255,.065);box-shadow:inset 0 1px 0 rgba(255,255,255,.035)}
+.field-input:focus,.trait-field select:focus{border:0;outline:1px solid color-mix(in srgb,var(--accent) 52%,transparent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 10%,transparent)}
+.chip,.theme-option{border:0;background:rgba(255,255,255,.055)}
+.chip.selected,.theme-option[aria-pressed="true"]{background:color-mix(in srgb,var(--accent) 17%,var(--panel2));border:0}
+.trait-search-form{margin:22px 0 16px;padding:17px;border-radius:22px;background:linear-gradient(145deg,rgba(16,37,48,.94),rgba(8,20,30,.94));box-shadow:0 18px 48px rgba(0,0,0,.20)}
+.trait-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.trait-field{display:grid;gap:7px;min-width:0}
+.trait-field span{font-size:9px;color:var(--muted);font-weight:750;letter-spacing:.16em}
+.trait-field select{width:100%;height:48px;padding:0 14px;border-radius:14px;color:var(--text);font-size:13px;appearance:none;background-color:rgba(255,255,255,.075);background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 18px) 20px,calc(100% - 13px) 20px;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+.trait-field select option{background:#10232d;color:#eef8f7}
+.trait-footnote{font-size:10px;line-height:1.5;color:var(--muted);padding:11px 2px 13px}
+.trait-submit{width:100%;min-height:48px;border-radius:15px;box-shadow:0 8px 22px color-mix(in srgb,var(--accent) 15%,transparent)}
+ .water-loader{height:34px;display:flex;align-items:center;justify-content:center;gap:6px;margin:0 auto 15px}
+.water-loader span{display:block;width:6px;height:12px;border-radius:99px;background:var(--accent);opacity:.55;animation:waterPulse 1.05s ease-in-out infinite}
+.water-loader span:nth-child(2){height:21px;animation-delay:.14s}.water-loader span:nth-child(3){animation-delay:.28s}
+@keyframes waterPulse{0%,100%{transform:scaleY(.62);opacity:.42}50%{transform:scaleY(1.35);opacity:1}}
+#filterOptionsStatus{font-size:10px;color:var(--muted);line-height:1.45;margin:10px 2px 16px}
+.trait-actions{display:grid;gap:9px}.trait-reset{width:100%;min-height:42px;border:0;border-radius:13px;background:rgba(255,255,255,.055);color:var(--muted);font-size:11px;font-weight:650;cursor:pointer}.trait-reset:active{transform:scale(.99)}
+.trait-search-form{background:linear-gradient(145deg,rgba(18,49,58,.88),rgba(8,24,34,.91));box-shadow:0 18px 42px rgba(0,0,0,.16)}
+.trait-field select{transition:background .2s,box-shadow .2s}.trait-field select:focus{outline:2px solid color-mix(in srgb,var(--accent) 42%,transparent);outline-offset:1px}
+.listing-card{backdrop-filter:blur(12px)}
+@media(prefers-reduced-motion:reduce){.listing-card,.page{animation:none!important}}
+@media(min-width:680px){.trait-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.trait-search-form{padding:20px}}
+@media(prefers-reduced-motion:reduce){body::before,body::after{animation:none}.water-film{animation:none}}
+
 </style>
   <link rel="preconnect" href="https://nft.fragment.com" crossorigin>
 </head>
 <body data-skin="water" data-accent="mint">
   <svg class="water-film" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">
     <defs><filter id="waterCaustics" x="-10%" y="-10%" width="120%" height="120%">
-      <feTurbulence type="fractalNoise" baseFrequency=".018 .032" numOctaves="2" seed="12" result="noise"/>
-      <feDiffuseLighting in="noise" lighting-color="#83d8d0" surfaceScale="5" diffuseConstant="1.15" result="light"><feDistantLight azimuth="235" elevation="58"/></feDiffuseLighting>
+      <feTurbulence type="fractalNoise" baseFrequency=".016 .029" numOctaves="2" seed="12" result="noise">
+        <animate attributeName="baseFrequency" dur="18s" values=".016 .029;.024 .041;.016 .029" repeatCount="indefinite"/>
+      </feTurbulence>
+      <feDiffuseLighting in="noise" lighting-color="#83d8d0" surfaceScale="5" diffuseConstant="1.15" result="light">
+        <feDistantLight azimuth="235" elevation="58"><animate attributeName="azimuth" dur="28s" values="210;300;210" repeatCount="indefinite"/></feDistantLight>
+      </feDiffuseLighting>
       <feColorMatrix in="light" type="saturate" values="0"/>
     </filter></defs><rect width="100%" height="100%" fill="#9bd8d1"/>
   </svg>
@@ -49,7 +107,7 @@ body[data-accent="mint"]{--accent:#73d8c8;--accent-ink:#06201d}body[data-accent=
   <div id="app" class="app hidden">
     <header class="topbar">
       <div class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></div>
-      <div class="brand-copy"><div class="brand-name">GIFT SCOPE</div><div class="brand-sub">NFT LISTING MONITOR</div></div>
+      <div class="brand-copy"><div class="brand-name">GIFT SCOPE</div><div class="brand-sub">NFT TRAIT INDEX · LIVE</div></div>
       <div class="live-state"><span class="live-dot"></span><span id="liveText">ПОДКЛЮЧЕНИЕ</span></div>
     </header>
 
@@ -61,7 +119,7 @@ body[data-accent="mint"]{--accent:#73d8c8;--accent-ink:#06201d}body[data-accent=
             <h1>Новые<br><em>поступления</em></h1>
             <p class="muted hero-desc">Лоты, которые прошли проверку владельца и фильтры.</p>
           </div>
-          <div class="mini-radar" aria-hidden="true"><div class="radar-ring ring-one"></div><div class="radar-ring ring-two"></div><div class="radar-sweep"></div><div class="radar-core"></div></div>
+          
         </div>
         <div class="stats-strip">
           <div class="stat-box"><span class="stat-label">В доступе</span><strong id="freeLeft">15</strong><small id="freeCaption">бесплатных лотов</small></div>
@@ -75,7 +133,7 @@ body[data-accent="mint"]{--accent:#73d8c8;--accent-ink:#06201d}body[data-accent=
         </div>
         <div id="feedList" class="feed-list" aria-live="polite" aria-relevant="additions"></div>
         <div id="feedEmpty" class="empty-state hidden">
-          <div class="radar-large"><div class="large-ring a"></div><div class="large-ring b"></div><div class="large-sweep"></div><div class="large-core"></div></div>
+          <div class="water-loader" aria-hidden="true"><span></span><span></span><span></span></div>
           <h2>Сканирую рынок</h2>
           <p>Новые подходящие лоты появятся здесь автоматически.</p>
           <div class="loading-line"><span></span></div>
@@ -84,14 +142,22 @@ body[data-accent="mint"]{--accent:#73d8c8;--accent-ink:#06201d}body[data-accent=
       </section>
 
       <section id="page-search" class="page">
-        <div class="eyebrow">FIND A LISTING</div>
-        <h1>Поиск<br><em>по рынку</em></h1>
-        <p class="muted">Название подарка, номер NFT или username продавца.</p>
-        <form id="searchForm" class="search-form">
-          <input id="searchInput" type="search" placeholder="Например, Snoop Dogg или @username" autocomplete="off">
-          <button type="submit" class="primary-button">Найти</button>
+        <div class="eyebrow">TRAIT INDEX SEARCH</div>
+        <h1>Поиск<br><em>по фильтрам</em></h1>
+        <p class="muted">Не ищем название подарка. Выбирай модель, фон, узор и их редкость — база ищет точные совпадения по индексам.</p>
+        <form id="searchForm" class="trait-search-form" autocomplete="off">
+          <div class="trait-grid">
+            <label class="trait-field" for="searchModel"><span>МОДЕЛЬ</span><select id="searchModel"><option value="">Любая модель</option></select></label>
+            <label class="trait-field" for="searchModelRarity"><span>РЕДКОСТЬ МОДЕЛИ</span><select id="searchModelRarity"><option value="">Любая редкость</option></select></label>
+            <label class="trait-field" for="searchBackdrop"><span>ФОН</span><select id="searchBackdrop"><option value="">Любой фон</option></select></label>
+            <label class="trait-field" for="searchBackdropRarity"><span>РЕДКОСТЬ ФОНА</span><select id="searchBackdropRarity"><option value="">Любая редкость</option></select></label>
+            <label class="trait-field" for="searchPattern"><span>УЗОР</span><select id="searchPattern"><option value="">Любой узор</option></select></label>
+            <label class="trait-field" for="searchPatternRarity"><span>РЕДКОСТЬ УЗОРА</span><select id="searchPatternRarity"><option value="">Любая редкость</option></select></label>
+          </div>
+          <div class="trait-footnote" id="traitFootnote">Цена и дополнительные ограничения берутся из раздела «Настройки».</div>
+          <div class="trait-actions"><button type="submit" class="primary-button trait-submit">Найти подходящие лоты</button><button type="button" id="resetTraitFilters" class="trait-reset">Сбросить фильтры</button></div>
         </form>
-        <div class="search-note">Поиск работает по уже проверенным лотам сканера. Владельцы не подставляются из отображаемого имени.</div>
+        <div class="search-note" id="filterOptionsStatus">Загружаю реальные характеристики из индекса сканера…</div>
         <div id="searchResults" class="feed-list search-results"></div>
       </section>
 
@@ -104,17 +170,7 @@ body[data-accent="mint"]{--accent:#73d8c8;--accent-ink:#06201d}body[data-accent=
         <div id="historyEmpty" class="empty-state"><h2>Пока ничего нет</h2><p>Отмеченные тобой лоты появятся здесь. История привязана к твоему Telegram-аккаунту.</p></div>
       </section>
 
-      <section id="page-market" class="page">
-        <div class="eyebrow">MARKET EXPLORER</div>
-        <h1>Портал<br><em>рынка</em></h1>
-        <div class="portal-card">
-          <div class="portal-orbit"><div class="portal-point"></div></div>
-          <div class="portal-kicker">ОТДЕЛЬНЫЙ РЕЖИМ</div>
-          <h2>Архивные и рыночные лоты</h2>
-          <p>Здесь будут отдельные выборки с рынка, не только свежие поступления. Для этого нужен самостоятельный подтверждённый источник данных — старые лоты не выдаются за актуальные.</p>
-          <div class="portal-status"><span></span> ИСТОЧНИК ПОКА НЕ ПОДКЛЮЧЁН</div>
-        </div>
-      </section>
+
 
       <section id="page-settings" class="page">
         <div class="eyebrow">PERSONAL FILTERS</div>
@@ -188,6 +244,7 @@ body[data-accent="mint"]{--accent:#73d8c8;--accent-ink:#06201d}body[data-accent=
   <script>
 (() => {
   'use strict';
+  const GIFT_SCOPE_FRONTEND_VERSION = '8.0-trait-search';
 
   const tg = window.Telegram?.WebApp || null;
   // The bot injects the current tokenless Quick Tunnel URL in ?api=... .
@@ -204,7 +261,7 @@ body[data-accent="mint"]{--accent:#73d8c8;--accent-ink:#06201d}body[data-accent=
   const state = {
     initData: tg?.initData || '',
     user: null,
-    settings: { query: '', minTon: '', maxTon: '', onlyFreeDm: true, categories: [], messageTemplate: '' },
+    settings: { query: '', minTon: '', maxTon: '', onlyFreeDm: true, categories: [], model: '', model_rarity: '', backdrop: '', backdrop_rarity: '', pattern: '', pattern_rarity: '', messageTemplate: '' },
     currentPage: 'feed',
     currentQuery: '',
     items: [],
@@ -285,12 +342,13 @@ body[data-accent="mint"]{--accent:#73d8c8;--accent-ink:#06201d}body[data-accent=
     document.querySelectorAll('.page').forEach((el) => el.classList.toggle('active', el.id === `page-${name}`));
     document.querySelectorAll('.nav-item').forEach((el) => el.classList.toggle('active', el.dataset.page === name));
     if (name === 'profile') renderProfile();
+    if (name === 'search' && state.initData) loadFilterOptions().catch((error) => notify(error.message || 'Не удалось обновить фильтры'));
     if (name === 'history') loadHistory().catch((error) => notify(error.message || 'История недоступна'));
     try { tg?.HapticFeedback?.selectionChanged(); } catch (_) {}
     window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     if (name === 'feed') {
       loadFeed({ silent: true }).catch(() => {});
-      schedulePoll(3200);
+      schedulePoll(2200);
     } else {
       stopPolling();
     }
@@ -464,11 +522,7 @@ body[data-accent="mint"]{--accent:#73d8c8;--accent-ink:#06201d}body[data-accent=
       : `Осталось ${left} из ${limit} бесплатных карточек. Лимит считается по уникальным лотам, повторные обновления его не расходуют.`;
   }
 
-  async function loadFeed({ silent = false, q = '' } = {}) {
-    if (q) {
-      const data = await api(`/api/v1/feed?limit=25&q=${encodeURIComponent(q)}`);
-      return data;
-    }
+  async function loadFeed({ silent = false } = {}) {
     if (state.feedPromise) return state.feedPromise;
 
     const task = (async () => {
@@ -486,7 +540,7 @@ body[data-accent="mint"]{--accent:#73d8c8;--accent-ink:#06201d}body[data-accent=
         updateQuota(data);
         $('feedEmpty').classList.toggle('hidden', items.length > 0);
         $('feedList').classList.toggle('hidden', items.length === 0);
-        $('filterStatus').textContent = state.settings.categories?.length ? 'ПО ФИЛЬТРУ' : 'ВСЕ КАТЕГОРИИ';
+        $('filterStatus').textContent = (state.settings.categories?.length || state.settings.model || state.settings.backdrop || state.settings.pattern) ? 'ПО ФИЛЬТРАМ' : 'БЕЗ ОГРАНИЧЕНИЙ';
         $('liveText').textContent = 'МОНИТОРИНГ';
         $('serviceStatus').textContent = 'Онлайн';
         renderItems($('feedList'), items);
@@ -519,7 +573,7 @@ body[data-accent="mint"]{--accent:#73d8c8;--accent-ink:#06201d}body[data-accent=
     state.pollHandle = null;
   }
 
-  function schedulePoll(delay = 3200) {
+  function schedulePoll(delay = 2200) {
     stopPolling();
     if (document.visibilityState !== 'visible' || state.currentPage !== 'feed' || !state.initData) return;
     if (!state.subscribed && state.freeLeft <= 0) {
@@ -532,8 +586,8 @@ body[data-accent="mint"]{--accent:#73d8c8;--accent-ink:#06201d}body[data-accent=
       } catch (_) {
         // Retry with bounded backoff; do not stack parallel requests.
       }
-      const backoff = Math.min(30000, 3200 * (2 ** Math.min(state.pollFailures, 3)));
-      schedulePoll(state.pollFailures ? backoff : 3200);
+      const backoff = Math.min(30000, 2200 * (2 ** Math.min(state.pollFailures, 3)));
+      schedulePoll(state.pollFailures ? backoff : 2200);
     }, delay);
   }
 
@@ -551,6 +605,7 @@ body[data-accent="mint"]{--accent:#73d8c8;--accent-ink:#06201d}body[data-accent=
     $('minTon').value = state.settings.minTon || '';
     $('maxTon').value = state.settings.maxTon || '';
     $('messageTemplate').value = state.settings.messageTemplate || '';
+    updateTraitFootnote();
     document.querySelectorAll('.chip').forEach((chip) => {
       const cats = state.settings.categories || [];
       const selected = chip.dataset.category === 'all' ? cats.length === 0 : cats.includes(chip.dataset.category);
@@ -558,6 +613,109 @@ body[data-accent="mint"]{--accent:#73d8c8;--accent-ink:#06201d}body[data-accent=
     });
     updateQuota(data);
     return data;
+  }
+
+  async function loadFilterOptions() {
+    const response = await api('/api/v1/filter-options');
+    const options = response.options || {};
+    const fields = [
+      ['model', 'searchModel', 'Любая модель'],
+      ['model_rarity', 'searchModelRarity', 'Любая редкость'],
+      ['backdrop', 'searchBackdrop', 'Любой фон'],
+      ['backdrop_rarity', 'searchBackdropRarity', 'Любая редкость'],
+      ['pattern', 'searchPattern', 'Любой узор'],
+      ['pattern_rarity', 'searchPatternRarity', 'Любая редкость']
+    ];
+    for (const [field, id, emptyLabel] of fields) {
+      const select = $(id);
+      if (!select) continue;
+      const selected = String(state.settings[field] || '');
+      select.replaceChildren(new Option(emptyLabel, ''));
+      for (const value of (Array.isArray(options[field]) ? options[field] : [])) {
+        const option = new Option(String(value), String(value));
+        select.add(option);
+      }
+      const selectedOption = [...select.options].find((option) => option.value.toLocaleLowerCase() === selected.toLocaleLowerCase());
+      select.value = selectedOption ? selectedOption.value : '';
+    }
+    const count = ['model', 'model_rarity', 'backdrop', 'backdrop_rarity', 'pattern', 'pattern_rarity']
+      .reduce((sum, field) => sum + (Array.isArray(options[field]) ? options[field].length : 0), 0);
+    $('filterOptionsStatus').textContent = count
+      ? `В индексе доступно ${count} значений характеристик. Поиск выполняется на сервере.`
+      : 'Пока нет значений характеристик. Дождись первых лотов от сканера.';
+    return options;
+  }
+
+  function updateTraitFootnote() {
+    const low = $('minTon')?.value?.trim() || '';
+    const high = $('maxTon')?.value?.trim() || '';
+    const parts = [];
+    if (low) parts.push(`от ${low} TON`);
+    if (high) parts.push(`до ${high} TON`);
+    $('traitFootnote').textContent = parts.length
+      ? `Дополнительно применяется цена: ${parts.join(' ')}. Изменить её можно в «Настройках».`
+      : 'Цена не ограничена. Сохранённые ограничения по цене и категориям также учитываются.';
+  }
+
+  async function runTraitSearch(event) {
+    event.preventDefault();
+    const filters = {
+      model: $('searchModel').value.trim(),
+      model_rarity: $('searchModelRarity').value.trim(),
+      backdrop: $('searchBackdrop').value.trim(),
+      backdrop_rarity: $('searchBackdropRarity').value.trim(),
+      pattern: $('searchPattern').value.trim(),
+      pattern_rarity: $('searchPatternRarity').value.trim()
+    };
+    if (!Object.values(filters).some(Boolean)) {
+      $('searchResults').innerHTML = '';
+      notify('Выбери хотя бы одну характеристику или её редкость');
+      return;
+    }
+    const sequence = ++state.searchSequence;
+    const submit = $('searchForm').querySelector('button[type="submit"]');
+    submit.disabled = true;
+    submit.classList.add('is-loading');
+    $('searchResults').innerHTML = '<div class="empty-state search-loading"><div class="water-loader" aria-hidden="true"><span></span><span></span><span></span></div><h2>Проверяю индекс</h2><p>Ищу лоты с выбранными характеристиками, а не по названию.</p></div>';
+    try {
+      const categories = [...document.querySelectorAll('.chip.selected')]
+        .map((chip) => chip.dataset.category).filter((value) => value !== 'all');
+      const body = {
+        minTon: $('minTon').value.trim(),
+        maxTon: $('maxTon').value.trim(),
+        categories,
+        model: filters.model,
+        model_rarity: filters.model_rarity,
+        backdrop: filters.backdrop,
+        backdrop_rarity: filters.backdrop_rarity,
+        pattern: filters.pattern,
+        pattern_rarity: filters.pattern_rarity,
+        messageTemplate: $('messageTemplate').value
+      };
+      const saved = await api('/api/v1/settings', { method: 'POST', body });
+      state.settings = saved.settings;
+      const params = new URLSearchParams({ ...filters, limit: '50' });
+      const data = await api(`/api/v1/search?${params.toString()}`, { timeout: 20000 });
+      if (sequence !== state.searchSequence) return;
+      state.lastSearchItems = data.items || [];
+      updateQuota(data);
+      renderItems($('searchResults'), state.lastSearchItems);
+      if (!state.lastSearchItems.length) {
+        $('searchResults').innerHTML = '<div class="empty-state"><h2>Совпадений пока нет</h2><p>Сканер ещё не сохранил лоты с такой комбинацией характеристик. Новые совпадения появятся после следующих циклов сканирования.</p></div>';
+      }
+      updateTraitFootnote();
+      notify(`Найдено лотов: ${data.count || 0}`, true);
+    } catch (error) {
+      if (sequence === state.searchSequence) {
+        $('searchResults').innerHTML = '';
+        notify(error.message || 'Поиск недоступен');
+      }
+    } finally {
+      if (sequence === state.searchSequence) {
+        submit.disabled = false;
+        submit.classList.remove('is-loading');
+      }
+    }
   }
 
   function renderProfile() {
@@ -578,11 +736,15 @@ body[data-accent="mint"]{--accent:#73d8c8;--accent-ink:#06201d}body[data-accent=
     const body = {
       query: '', minTon: $('minTon').value.trim(), maxTon: $('maxTon').value.trim(),
       categories,
+      model: $('searchModel').value.trim(), model_rarity: $('searchModelRarity').value.trim(),
+      backdrop: $('searchBackdrop').value.trim(), backdrop_rarity: $('searchBackdropRarity').value.trim(),
+      pattern: $('searchPattern').value.trim(), pattern_rarity: $('searchPatternRarity').value.trim(),
       messageTemplate: $('messageTemplate').value
     };
     try {
       const response = await api('/api/v1/settings', { method: 'POST', body });
       state.settings = response.settings;
+      updateTraitFootnote();
       $('settingsSaved').classList.remove('hidden');
       notify('Настройки сохранены', true);
       setTimeout(() => $('settingsSaved').classList.add('hidden'), 2200);
@@ -662,30 +824,14 @@ body[data-accent="mint"]{--accent:#73d8c8;--accent-ink:#06201d}body[data-accent=
     };
     $('buyAccessBtn').addEventListener('click', openPlans);
     $('profilePlansBtn').addEventListener('click', openPlans);
-    $('searchForm').addEventListener('submit', async (event) => {
-      event.preventDefault();
-      const q = $('searchInput').value.trim();
-      state.currentQuery = q;
-      if (!q) { $('searchResults').innerHTML = ''; notify('Введи название подарка или username'); return; }
-      const sequence = ++state.searchSequence;
-      const submit = $('searchForm').querySelector('button[type="submit"]');
-      submit.disabled = true;
-      submit.classList.add('is-loading');
-      $('searchResults').innerHTML = '<div class="empty-state search-loading"><div class="radar-large"><div class="large-ring a"></div><div class="large-ring b"></div><div class="large-sweep"></div><div class="large-core"></div></div><h2>Ищу совпадения</h2><p>Проверяю уже найденные и подтверждённые лоты.</p></div>';
-      try {
-        const data = await loadFeed({ q });
-        if (sequence !== state.searchSequence) return;
-        state.lastSearchItems = data.items || [];
-        renderItems($('searchResults'), state.lastSearchItems);
-        if (!state.lastSearchItems.length) $('searchResults').innerHTML = '<div class="empty-state"><h2>Ничего не найдено</h2><p>Попробуй другое название, номер NFT или username.</p></div>';
-      } catch (error) {
-        if (sequence === state.searchSequence) notify(error.message || 'Поиск недоступен');
-      } finally {
-        if (sequence === state.searchSequence) {
-          submit.disabled = false;
-          submit.classList.remove('is-loading');
-        }
-      }
+    $('searchForm').addEventListener('submit', runTraitSearch);
+    $('resetTraitFilters').addEventListener('click', () => {
+      ['searchModel','searchModelRarity','searchBackdrop','searchBackdropRarity','searchPattern','searchPatternRarity']
+        .forEach((id) => { $(id).value = ''; });
+      state.searchSequence += 1;
+      $('searchResults').innerHTML = '';
+      notify('Фильтры сброшены', true);
+      try { tg?.HapticFeedback?.selectionChanged(); } catch (_) {}
     });
     document.body.addEventListener('click', (event) => {
       const claim = event.target.closest('[data-claim]');
@@ -725,9 +871,12 @@ body[data-accent="mint"]{--accent:#73d8c8;--accent-ink:#06201d}body[data-accent=
       bindEvents();
       $('app').classList.remove('hidden');
       await loadMe();
+      await loadFilterOptions().catch((error) => {
+        $('filterOptionsStatus').textContent = error.message || 'Не удалось загрузить варианты фильтров.';
+      });
       await loadHistory();
       await loadFeed();
-      schedulePoll(3200);
+      schedulePoll(2200);
     } catch (error) {
       showGate(error.message || 'Не удалось подключиться к серверу. Проверь настройки приложения.');
     }
